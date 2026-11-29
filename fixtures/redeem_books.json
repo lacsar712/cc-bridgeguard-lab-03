@@ -1,0 +1,13 @@
+[
+  {
+    "book_code": "RDM-2001",
+    "intent_id": 1,
+    "challenge_lock_id": 1,
+    "mint_voucher_id": 1,
+    "status": "posted",
+    "redeem_amount": "1500000000000000000",
+    "posted_at": 1732803400.0,
+    "posted_by": "operator",
+    "note": ""
+  }
+]

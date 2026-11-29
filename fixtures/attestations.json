@@ -1,0 +1,35 @@
+[
+  {
+    "witness_code": "WIT-7001",
+    "intent_id": 1,
+    "relayer_id": 1,
+    "status": "sealed",
+    "proof_digest": "0xproof7001",
+    "sealed_at": 1732803000.0,
+    "sealed_by": "operator",
+    "challenge_anchor": "CH-1",
+    "note": ""
+  },
+  {
+    "witness_code": "WIT-7002",
+    "intent_id": 2,
+    "relayer_id": 1,
+    "status": "draft",
+    "proof_digest": "0xproof7002",
+    "sealed_at": null,
+    "sealed_by": null,
+    "challenge_anchor": "",
+    "note": "未封存"
+  },
+  {
+    "witness_code": "WIT-7003",
+    "intent_id": 3,
+    "relayer_id": 2,
+    "status": "sealed",
+    "proof_digest": "0xproof7003",
+    "sealed_at": 1732804000.0,
+    "sealed_by": "operator",
+    "challenge_anchor": "CH-3",
+    "note": ""
+  }
+]

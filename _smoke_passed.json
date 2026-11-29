@@ -1,0 +1,12 @@
+{
+  "label": "bridgeguard-03",
+  "port": 12403,
+  "login_url": "http://127.0.0.1:12403/login",
+  "http_status": 200,
+  "checks": [
+    "含登录相关文案",
+    "含密码表单线索"
+  ],
+  "passed": true,
+  "checked_at": "2026-11-30T00:09:53+08:00"
+}

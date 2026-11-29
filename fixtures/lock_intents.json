@@ -1,0 +1,38 @@
+[
+  {
+    "intent_code": "INT-9001",
+    "bridge_id": 1,
+    "src_chain_id": 1,
+    "asset_symbol": "WETH",
+    "amount_wei": "1500000000000000000",
+    "depositor": "0xdep001",
+    "status": "locked",
+    "locked_at": 1732801000.0,
+    "dst_recipient": "0xdst001",
+    "note": "已锁原链"
+  },
+  {
+    "intent_code": "INT-9002",
+    "bridge_id": 1,
+    "src_chain_id": 1,
+    "asset_symbol": "USDC",
+    "amount_wei": "2500000000",
+    "depositor": "0xdep002",
+    "status": "locked",
+    "locked_at": 1732802000.0,
+    "dst_recipient": "0xdst002",
+    "note": "待见证"
+  },
+  {
+    "intent_code": "INT-9003",
+    "bridge_id": 2,
+    "src_chain_id": 1,
+    "asset_symbol": "WETH",
+    "amount_wei": "800000000000000000",
+    "depositor": "0xdep003",
+    "status": "minting",
+    "locked_at": 1732800500.0,
+    "dst_recipient": "0xdst003",
+    "note": "铸造中"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "code": "AUD-001",
+    "actor": "admin",
+    "action": "bridge.open",
+    "target": "BG-ETH-ARB",
+    "detail": "开局",
+    "created_at": 1732800000.0
+  }
+]

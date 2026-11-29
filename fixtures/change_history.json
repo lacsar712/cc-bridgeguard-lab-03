@@ -1,0 +1,29 @@
+[
+  {
+    "entity_type": "attestations",
+    "entity_id": 1,
+    "field_name": "status",
+    "old_value": "draft",
+    "new_value": "sealed",
+    "actor": "operator",
+    "created_at": 1732803000.0
+  },
+  {
+    "entity_type": "lock_intents",
+    "entity_id": 1,
+    "field_name": "status",
+    "old_value": "draft",
+    "new_value": "locked",
+    "actor": "operator",
+    "created_at": 1732801000.0
+  },
+  {
+    "entity_type": "mint_vouchers",
+    "entity_id": 1,
+    "field_name": "voucher_kind",
+    "old_value": "",
+    "new_value": "official",
+    "actor": "operator",
+    "created_at": 1732803200.0
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "chain_code": "ETH-MAIN",
+    "display_name": "以太坊主网",
+    "native_symbol": "ETH",
+    "finality_blocks": 12,
+    "status": "active",
+    "rpc_hint": "https://eth.example",
+    "note": ""
+  },
+  {
+    "chain_code": "ARB-ONE",
+    "display_name": "Arbitrum One",
+    "native_symbol": "ETH",
+    "finality_blocks": 1,
+    "status": "active",
+    "rpc_hint": "https://arb.example",
+    "note": ""
+  },
+  {
+    "chain_code": "OP-MAIN",
+    "display_name": "Optimism",
+    "native_symbol": "ETH",
+    "finality_blocks": 1,
+    "status": "active",
+    "note": ""
+  }
+]

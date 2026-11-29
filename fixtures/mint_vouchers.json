@@ -1,0 +1,26 @@
+[
+  {
+    "voucher_code": "MVT-5001",
+    "intent_id": 1,
+    "attestation_id": 1,
+    "voucher_kind": "official",
+    "status": "active",
+    "dst_chain_id": 2,
+    "minted_amount": "1500000000000000000",
+    "minted_at": 1732803200.0,
+    "minted_by": "operator",
+    "note": ""
+  },
+  {
+    "voucher_code": "MVT-5003",
+    "intent_id": 3,
+    "attestation_id": 3,
+    "voucher_kind": "official",
+    "status": "active",
+    "dst_chain_id": 3,
+    "minted_amount": "800000000000000000",
+    "minted_at": 1732804200.0,
+    "minted_by": "operator",
+    "note": ""
+  }
+]

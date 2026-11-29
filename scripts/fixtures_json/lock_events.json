@@ -1,0 +1,10 @@
+[
+  {
+    "code": "LK-001",
+    "resource_key": "intent:1",
+    "holder": "operator",
+    "action": "acquire",
+    "reason": "铸赎写闸",
+    "created_at": 1732803100.0
+  }
+]

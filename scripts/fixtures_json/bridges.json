@@ -1,0 +1,22 @@
+[
+  {
+    "bridge_code": "BG-ETH-ARB",
+    "title": "以太坊→Arbitrum 铸赎桥",
+    "src_chain_id": 1,
+    "dst_chain_id": 2,
+    "daily_cap_wei": "500000000000000000000",
+    "status": "open",
+    "challenge_hours": 72,
+    "note": "主链路"
+  },
+  {
+    "bridge_code": "BG-ETH-OP",
+    "title": "以太坊→Optimism 铸赎桥",
+    "src_chain_id": 1,
+    "dst_chain_id": 3,
+    "daily_cap_wei": "200000000000000000000",
+    "status": "throttled",
+    "challenge_hours": 48,
+    "note": ""
+  }
+]

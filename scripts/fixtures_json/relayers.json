@@ -1,0 +1,20 @@
+[
+  {
+    "relayer_code": "RL-ARB-A",
+    "bridge_id": 1,
+    "endpoint": "wss://relay-arb-a.local",
+    "pubkey": "0xrelaya",
+    "status": "online",
+    "last_heartbeat": 1732803600.0,
+    "note": ""
+  },
+  {
+    "relayer_code": "RL-OP-B",
+    "bridge_id": 2,
+    "endpoint": "wss://relay-op-b.local",
+    "pubkey": "0xrelayb",
+    "status": "degraded",
+    "last_heartbeat": 1732807200.0,
+    "note": ""
+  }
+]

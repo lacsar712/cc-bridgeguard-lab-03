@@ -1,0 +1,20 @@
+[
+  {
+    "lock_code": "CHL-3001",
+    "intent_id": 1,
+    "status": "active",
+    "started_at": 1732803300.0,
+    "ends_at": 1733062500.0,
+    "locked_by": "admin",
+    "note": ""
+  },
+  {
+    "lock_code": "CHL-3003",
+    "intent_id": 3,
+    "status": "active",
+    "started_at": 1732804300.0,
+    "ends_at": 1733063500.0,
+    "locked_by": "admin",
+    "note": ""
+  }
+]
