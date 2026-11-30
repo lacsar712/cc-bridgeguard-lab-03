@@ -34,5 +34,17 @@
     "locked_at": 1732800500.0,
     "dst_recipient": "0xdst003",
     "note": "铸造中"
+  },
+  {
+    "intent_code": "INT-REL-POLY-03",
+    "bridge_id": 1,
+    "src_chain_id": 1,
+    "asset_symbol": "USDT",
+    "amount_wei": "4200000000",
+    "depositor": "0xrelpoly03",
+    "status": "released",
+    "locked_at": 1732806000.0,
+    "dst_recipient": "0xdstrel03",
+    "note": "REL-POLY-03 复现：挑战未满期仍 released 的违规释放意图"
   }
 ]

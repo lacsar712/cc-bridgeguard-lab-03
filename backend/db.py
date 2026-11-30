@@ -25,9 +25,27 @@ PRODUCT_META = {
 
 def connect() -> sqlite3.Connection:
     DATA.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    conn = sqlite3.connect(DB_PATH, check_same_thread=False, timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys=ON")
+    # 满期释放互斥并发争用：遇锁等待而非立即抛 database is locked
+    conn.execute("PRAGMA busy_timeout=30000")
+    return conn
+
+
+def connect_autocommit() -> sqlite3.Connection:
+    """autocommit 连接（isolation_level=None）：调用方完全手写 BEGIN/COMMIT/ROLLBACK。
+
+    供满期释放互斥这类需要 BEGIN IMMEDIATE 串行化的写路径使用，
+    避免 sqlite3 模块隐式事务与手写事务控制互相干扰。
+    """
+    DATA.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(
+        DB_PATH, check_same_thread=False, timeout=30.0, isolation_level=None
+    )
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
+    conn.execute("PRAGMA busy_timeout=30000")
     return conn
 
 
@@ -188,6 +206,8 @@ CREATE TABLE IF NOT EXISTS sessions(
   role TEXT NOT NULL,
   created_at REAL NOT NULL
 );
+CREATE UNIQUE INDEX IF NOT EXISTS ux_release_orders_one_released_per_intent
+ON release_orders(intent_id) WHERE status='released';
 """
 
 

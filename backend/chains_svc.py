@@ -1,6 +1,8 @@
 """公链元数据台账。"""
 from __future__ import annotations
 
+import time
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
@@ -23,7 +25,17 @@ class ChainBody(BaseModel):
 @router.get("")
 def list_chains(user=Depends(current_user)):
     with connect() as conn:
-        return rows_to_list(conn.execute("SELECT * FROM chains ORDER BY id").fetchall())
+        chains = rows_to_list(conn.execute("SELECT * FROM chains ORDER BY id").fetchall())
+        # 公链页满期释放闸门聚合：该原链上挑战未满期意图数
+        for c in chains:
+            blocked = conn.execute(
+                "SELECT COUNT(*) c FROM lock_intents li "
+                "JOIN challenge_locks cl ON cl.intent_id=li.id "
+                "WHERE li.src_chain_id=? AND cl.status='active' AND cl.ends_at > ?",
+                (c["id"], time.time()),
+            ).fetchone()["c"]
+            c["period_release_blocked"] = blocked
+        return chains
 
 
 @router.post("")

@@ -25,6 +25,46 @@ def list_flags(user=Depends(current_user)):
         return rows_to_list(conn.execute("SELECT * FROM risk_flags ORDER BY id DESC").fetchall())
 
 
+@router.get("/period-release-gate")
+def period_release_gate(user=Depends(current_user)):
+    """风险旗标页：满期释放闸门视图（满期戳与释册号跨表联查，账实同票）。"""
+    now = time.time()
+    with connect() as conn:
+        rows = rows_to_list(
+            conn.execute(
+                "SELECT li.id intent_id, li.intent_code, li.status intent_status, "
+                "cl.id challenge_lock_id, cl.ends_at, cl.status challenge_status, "
+                "ro.id release_order_id, ro.release_code, ro.status release_status "
+                "FROM lock_intents li "
+                "JOIN challenge_locks cl ON cl.intent_id=li.id "
+                "LEFT JOIN release_orders ro ON ro.intent_id=li.id "
+                "ORDER BY li.id, ro.id"
+            ).fetchall()
+        )
+        out = []
+        for r in rows:
+            matured = r["challenge_status"] == "cleared" or (
+                r["challenge_status"] == "active" and r["ends_at"] is not None and r["ends_at"] <= now
+            )
+            violation = (not matured) and r["release_status"] == "released"
+            out.append(
+                {
+                    **r,
+                    "challenge_matured": matured,
+                    "violation": violation,
+                    "level": "high" if violation else "info",
+                    "reason": "挑战未满期仍存在 released 释册" if violation else "满期释放闸门正常",
+                }
+            )
+        denies = rows_to_list(
+            conn.execute(
+                "SELECT code, actor, target, detail, created_at FROM audit_logs "
+                "WHERE action='release.gate_deny' ORDER BY id DESC"
+            ).fetchall()
+        )
+        return {"rows": out, "denied_attempts": denies}
+
+
 @router.post("/flags")
 def raise_flag(body: FlagBody, user=Depends(require_roles("admin"))):
     with connect() as conn:

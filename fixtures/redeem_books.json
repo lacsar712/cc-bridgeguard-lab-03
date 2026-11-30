@@ -9,5 +9,16 @@
     "posted_at": 1732803400.0,
     "posted_by": "operator",
     "note": ""
+  },
+  {
+    "book_code": "RDM-REL-POLY-03",
+    "intent_id": 4,
+    "challenge_lock_id": 3,
+    "mint_voucher_id": 3,
+    "status": "posted",
+    "redeem_amount": "4200000000",
+    "posted_at": 1732806400.0,
+    "posted_by": "operator",
+    "note": "REL-POLY-03 赎回册已入账"
   }
 ]

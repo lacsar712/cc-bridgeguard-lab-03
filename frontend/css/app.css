@@ -447,3 +447,25 @@ a { color: var(--teal); }
   }
   .main { padding: 1rem 1.05rem 2rem; }
 }
+
+/* bridgeguard-03 满期释放闸门：未满期禁止假绿 */
+.gate-dot {
+  display: inline-block;
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 999px;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+.gate-dot.green { background: var(--ok); box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15); }
+.gate-dot.red { background: var(--bad); box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15); }
+.gate-tag {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+.gate-tag.green { background: rgba(21, 128, 61, 0.12); color: var(--ok); }
+.gate-tag.red { background: rgba(185, 28, 28, 0.12); color: var(--bad); }
+.gate-blocker { color: var(--bad); font-size: 0.8rem; }

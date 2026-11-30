@@ -22,5 +22,17 @@
     "minted_at": 1732804200.0,
     "minted_by": "operator",
     "note": ""
+  },
+  {
+    "voucher_code": "MVT-REL-POLY-03",
+    "intent_id": 4,
+    "attestation_id": 4,
+    "voucher_kind": "official",
+    "status": "active",
+    "dst_chain_id": 2,
+    "minted_amount": "4200000000",
+    "minted_at": 1732806300.0,
+    "minted_by": "operator",
+    "note": "REL-POLY-03 正式凭证"
   }
 ]

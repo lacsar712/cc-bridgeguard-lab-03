@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 from auth import current_user, require_roles
 from db import audit, connect, row_to_dict, rows_to_list, record_change
+from policies import challenge_period_cleared
 
 router = APIRouter(prefix="/api/xchain/challenge-locks", tags=["challenge-locks"])
 
@@ -22,7 +23,13 @@ class ChallengeBody(BaseModel):
 @router.get("")
 def list_challenges(user=Depends(current_user)):
     with connect() as conn:
-        return rows_to_list(conn.execute("SELECT * FROM challenge_locks ORDER BY id DESC").fetchall())
+        rows = rows_to_list(
+            conn.execute("SELECT * FROM challenge_locks ORDER BY id DESC").fetchall()
+        )
+        # 满期戳页与原链释放页同票：逐锁回传 release_ready，未满期不得亮绿灯
+        for row in rows:
+            row["release_ready"] = challenge_period_cleared(conn, row["id"])
+        return rows
 
 
 @router.post("")

@@ -1,6 +1,8 @@
 """跨链桥路由配置。"""
 from __future__ import annotations
 
+import time
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
@@ -24,13 +26,23 @@ class BridgeBody(BaseModel):
 @router.get("")
 def list_bridges(user=Depends(current_user)):
     with connect() as conn:
-        return rows_to_list(
+        bridges = rows_to_list(
             conn.execute(
                 "SELECT b.*, sc.display_name src_name, dc.display_name dst_name "
                 "FROM bridges b JOIN chains sc ON sc.id=b.src_chain_id "
                 "JOIN chains dc ON dc.id=b.dst_chain_id ORDER BY b.id"
             ).fetchall()
         )
+        # 桥控页满期释放闸门聚合：各桥下挑战未满期意图数（跨表联查账实同票）
+        for b in bridges:
+            blocked = conn.execute(
+                "SELECT COUNT(*) c FROM lock_intents li "
+                "JOIN challenge_locks cl ON cl.intent_id=li.id "
+                "WHERE li.bridge_id=? AND cl.status='active' AND cl.ends_at > ?",
+                (b["id"], time.time()),
+            ).fetchone()["c"]
+            b["period_release_blocked"] = blocked
+        return bridges
 
 
 @router.post("")

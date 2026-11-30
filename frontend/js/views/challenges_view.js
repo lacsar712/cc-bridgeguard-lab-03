@@ -1,7 +1,7 @@
 const BGChallengesView = {
   props: ["refreshKey"],
   data() {
-    return { summary: null, rows: [], error: '', note: '', filter: '' };
+    return { rows: [], error: '', filter: '' };
   },
   computed: {
     filtered() {
@@ -13,45 +13,49 @@ const BGChallengesView = {
   template: `
     <section class="panel bridge-panel">
       <header class="panel-head">
-        <h2>挑战期锁</h2>
-        <p class="hint">跨链桥铸赎守卫 · 挑战期锁视图</p>
+        <h2>挑战期锁 · 满期戳</h2>
+        <p class="hint">跨链桥铸赎守卫 · 满期戳页 · 与原链释放页同票（bridgeguard-03）</p>
         <input class="filter" v-model="filter" placeholder="筛选关键字…" />
       </header>
-      
+
       <details class="help-block">
         <summary>守卫台说明 · 挑战期锁</summary>
-        <p>本页用于观测跨链铸赎守卫台中的挑战期锁数据。正式铸造凭证须先封存见证；赎回册回写须已开挑战期锁；原链释放在挑战满期且赎回册入账后方可执行。</p>
-        <p>影子草案路径仅供题面 H3 切口预留，不计入正式账口径。</p>
+        <p>满期戳（ends_at）未到前，release_ready 恒为假，释放页同步灭灯。满期戳与原链释册跨表联查、账实同票。</p>
         <ul>
-          <li>域：其它垂类行业 / web3 跨链桥资产铸赎</li>
-          <li>写路径互斥：正式拒写 vs 影子升正（须择一）</li>
-          <li>空桩：终局性预言机桥、合规筛查桥返回 501</li>
+          <li>未满期：释放灯红色「禁释放」，无任何影子草案/审批匣绿灯</li>
+          <li>满期或清锁：释放灯绿色「可释放」，由服务端按满期戳判定</li>
         </ul>
       </details>
       <p v-if="error" class="err">{{ error }}</p>
-      
-        <table class="data-table" v-if="filtered.length">
-          <thead><tr><th>ID</th><th>详情</th><th>状态</th></tr></thead>
-          <tbody>
-            <tr v-for="r in filtered" :key="r.id">
-              <td>{{ r.id }}</td>
-              <td class="mono">{{ JSON.stringify(r).slice(0,120) }}…</td>
-              <td>{{ r.status || r.voucher_kind || '—' }}</td>
-            </tr>
-          </tbody>
-        </table>
-        <p v-else class="hint">暂无记录</p>
+
+      <table class="data-table" v-if="filtered.length">
+        <thead>
+          <tr><th>挑战锁号</th><th>意图</th><th>状态</th><th>满期戳 ends_at</th><th>释放就绪（同票）</th></tr>
+        </thead>
+        <tbody>
+          <tr v-for="r in filtered" :key="r.id">
+            <td class="mono">{{ r.lock_code }}</td>
+            <td>#{{ r.intent_id }}</td>
+            <td><span class="badge">{{ r.status }}</span></td>
+            <td class="mono">{{ new Date(r.ends_at * 1000).toLocaleString() }}</td>
+            <td>
+              <span v-if="r.release_ready" class="gate-tag green"><span class="gate-dot green"></span>可释放</span>
+              <span v-else class="gate-tag red"><span class="gate-dot red"></span>禁释放</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p v-else class="hint">暂无记录</p>
     </section>
   `,
-      data() { return { rows: [], error: '', note: '' }; },
-      async mounted() { await this.reload(); },
-      watch: { refreshKey() { this.reload(); } },
-      methods: {
-        async reload() {
-          try {
-            this.rows = await BridgeAPI.list_challenges();
-            this.error = '';
-          } catch (e) { this.error = e.message; }
-        },
-      },
+  async mounted() { await this.reload(); },
+  watch: { refreshKey() { this.reload(); } },
+  methods: {
+    async reload() {
+      try {
+        this.rows = await BridgeAPI.list_challenges();
+        this.error = '';
+      } catch (e) { this.error = e.message; }
+    },
+  },
 };

@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 from auth import current_user, require_roles
 from db import audit, connect, row_to_dict, rows_to_list, record_change
-from policies import guard_write_path
+from policies import challenge_period_cleared, guard_write_path
 
 router = APIRouter(prefix="/api/xchain/lock-intents", tags=["lock-intents"])
 
@@ -27,12 +27,25 @@ class IntentBody(BaseModel):
 @router.get("")
 def list_intents(user=Depends(current_user)):
     with connect() as conn:
-        return rows_to_list(
+        rows = rows_to_list(
             conn.execute(
                 "SELECT li.*, b.title bridge_title FROM lock_intents li "
                 "JOIN bridges b ON b.id=li.bridge_id ORDER BY li.id DESC"
             ).fetchall()
         )
+        # 锁定意图页带满期释放状态：与释放页/满期戳页同票
+        for row in rows:
+            chal = conn.execute(
+                "SELECT * FROM challenge_locks WHERE intent_id=? ORDER BY id DESC LIMIT 1",
+                (row["id"],),
+            ).fetchone()
+            if chal is None:
+                row["challenge_ends_at"] = None
+                row["challenge_matured"] = None
+            else:
+                row["challenge_ends_at"] = chal["ends_at"]
+                row["challenge_matured"] = challenge_period_cleared(conn, chal["id"])
+        return rows
 
 
 @router.post("")

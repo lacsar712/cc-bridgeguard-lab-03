@@ -16,5 +16,14 @@
     "ends_at": 1733063500.0,
     "locked_by": "admin",
     "note": ""
+  },
+  {
+    "lock_code": "CHL-REL-POLY-03",
+    "intent_id": 4,
+    "status": "active",
+    "started_at": 1732806100.0,
+    "ends_at": 1733065300.0,
+    "locked_by": "admin",
+    "note": "REL-POLY-03 挑战期锁：满期戳在未来，未满期"
   }
 ]

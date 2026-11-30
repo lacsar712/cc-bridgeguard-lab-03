@@ -24,6 +24,35 @@ def list_runs(user=Depends(current_user)):
         return rows_to_list(conn.execute("SELECT * FROM reconcile_runs ORDER BY id DESC").fetchall())
 
 
+@router.get("/period-release")
+def period_release_reconcile(user=Depends(current_user)):
+    """满期戳与原链释册跨表联查：账实同票，列出未满期却 released 的违规释册。"""
+    now = time.time()
+    with connect() as conn:
+        rows = rows_to_list(
+            conn.execute(
+                "SELECT ro.release_code, ro.intent_id, ro.status release_status, ro.released_at, "
+                "cl.lock_code, cl.ends_at, cl.status challenge_status "
+                "FROM release_orders ro "
+                "JOIN challenge_locks cl ON cl.intent_id=ro.intent_id "
+                "ORDER BY ro.id"
+            ).fetchall()
+        )
+        mismatches = []
+        for r in rows:
+            matured = r["challenge_status"] == "cleared" or (
+                r["challenge_status"] == "active" and r["ends_at"] is not None and r["ends_at"] <= now
+            )
+            if r["release_status"] == "released" and not matured:
+                mismatches.append({**r, "kind": "immature_release"})
+        return {
+            "checked": len(rows),
+            "mismatch_count": len(mismatches),
+            "mismatches": mismatches,
+            "same_ticket": len(mismatches) == 0,
+        }
+
+
 @router.post("/runs")
 def start_run(body: ReconcileBody, user=Depends(require_roles("admin"))):
     with connect() as conn:

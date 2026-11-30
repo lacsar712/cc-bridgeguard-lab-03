@@ -31,5 +31,16 @@
     "sealed_by": "operator",
     "challenge_anchor": "CH-3",
     "note": ""
+  },
+  {
+    "witness_code": "WIT-REL-POLY-03",
+    "intent_id": 4,
+    "relayer_id": 1,
+    "status": "sealed",
+    "proof_digest": "0xproof-rel-poly-03",
+    "sealed_at": 1732806200.0,
+    "sealed_by": "operator",
+    "challenge_anchor": "CH-REL-POLY-03",
+    "note": "REL-POLY-03 已封存见证"
   }
 ]

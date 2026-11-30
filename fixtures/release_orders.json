@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "release_code": "REL-POLY-03",
+    "intent_id": 4,
+    "redeem_book_id": 2,
+    "status": "released",
+    "released_at": 1732806500.0,
+    "released_by": "operator",
+    "tx_ref": "0xrel-poly-03-violation",
+    "note": "复现夹具：挑战未满期仍 released 的原链释放违规单（闸案 bridgeguard-03 主链路）"
+  }
+]
